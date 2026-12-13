@@ -38,9 +38,9 @@ For example, if you write the following in your markdown and specify a custom ID
 The generated HTML will look like this (when `position` is `"before"`):
 
 ```html
-<h2 id="my-title">
+<h2 id="my-custom-id">
   <a
-    name="my-title"
+    name="my-custom-id"
     class="plugin-anchor plugin-anchor--before"
     href="#my-custom-id"
   >
