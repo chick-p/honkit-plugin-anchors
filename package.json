@@ -11,7 +11,7 @@
     "url": "https://github.com/chick-p/honkit-plugin-anchors.git"
   },
   "engines": {
-    "honkit": ">=3.0.0"
+    "honkit": ">=8.0.1"
   },
   "bugs": {
     "url": "https://github.com/chick-p/honkit-plugin-anchors/issues"
@@ -21,16 +21,16 @@
     "lint": "biome check .",
     "test": "vitest run"
   },
-  "dependencies": {
-    "github-slugid": "1.0.1"
-  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "honkit-tester": "^2.0.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "send": "0.19.0"
+    "send": "0.19.0",
+    "honkit-tester": {
+      "honkit": "^8.1.0"
+    }
   },
   "honkit": {
     "properties": {
@@ -38,5 +38,8 @@
         "position": "before"
       }
     }
+  },
+  "dependencies": {
+    "github-slugger": "^2.0.0"
   }
 }
