@@ -1,15 +1,29 @@
 const { loadHtml } = require("@honkit/html");
-const slug = require("github-slugid");
+const { default: GithubSlugger, slug } = require("github-slugger");
 
 // insert anchor link into section
 function insertAnchors(content, config) {
   const $ = loadHtml(content);
   const { position } = config;
-  $(":header").each(function (_i, elem) {
+  // HonKit 8 assigns heading ids only after the page hook and keeps ids that are already set,
+  // so the ids made here must follow the same rules as HonKit's addHeadingId modifier.
+  const slugger = new GithubSlugger();
+  const headers = $(":header");
+  headers.each(function (_i, elem) {
+    const id = $(elem).attr("id");
+    if (id) {
+      slugger.occurrences[id] ??= 0;
+    }
+  });
+  headers.each(function (_i, elem) {
     const header = $(elem);
     let id = header.attr("id");
     if (!id) {
-      id = slug(header.text());
+      // A heading without letters or numbers (e.g. emoji only) gets no id in HonKit 8.
+      if (slug(header.text()) === "") {
+        return;
+      }
+      id = slugger.slug(header.text());
       header.attr("id", id);
     }
     const anchor = `<a name="${id}" class="plugin-anchor plugin-anchor--${position}" href="#${id}">
