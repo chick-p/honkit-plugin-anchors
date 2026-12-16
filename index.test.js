@@ -54,3 +54,21 @@ test("Do not add an anchor to a heading without letters or numbers", async () =>
   const content = await build("## 🎉");
   expect(content).toEqual("<h2>🎉</h2>");
 });
+
+test("Keep void elements and escaped text as they are", async () => {
+  const content = await build('a<br>b &lt;i&gt; 日本語\n\n<img src="a.png">');
+  expect(content.match(/<br\s*\/?>/g)).toHaveLength(1);
+  expect(content.match(/<img/g)).toHaveLength(1);
+  expect(content).toContain("b &lt;i&gt; 日本語");
+});
+
+test("Keep text escaped inside iframe and noscript", async () => {
+  const source = [
+    '<iframe src="x">a &lt;/iframe&gt; &amp;amp; b</iframe>',
+    "<noscript>&lt;b&gt;</noscript>",
+  ];
+  const content = await build(source.join("\n\n"));
+  for (const html of source) {
+    expect(content).toContain(html);
+  }
+});

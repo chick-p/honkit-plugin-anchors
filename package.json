@@ -39,6 +39,7 @@
     }
   },
   "dependencies": {
+    "@honkit/html": "^8.1.0",
     "github-slugger": "^2.0.0"
   }
 }
