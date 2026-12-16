@@ -35,7 +35,14 @@ function insertAnchors(content, config) {
       header.append(anchor);
     }
   });
-  return $.html();
+  // loadHtml reads with htmlparser2, but $.html() writes with the parse5 serializer by default, which
+  // turns <br> into <br></br>. HonKit reads that as two line breaks. These are the options HonKit uses.
+  // https://github.com/honkit/honkit/issues/417
+  return $.html({
+    _useHtmlParser2: true,
+    encodeEntities: "utf8",
+    emptyAttrs: true,
+  });
 }
 
 module.exports = {
