@@ -23,13 +23,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
-    "honkit-tester": "^2.0.0",
+    "honkit": "^8.2.0",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "honkit-tester": {
-      "honkit": "^8.1.0"
-    }
   },
   "honkit": {
     "properties": {
@@ -39,7 +34,7 @@
     }
   },
   "dependencies": {
-    "@honkit/html": "^8.1.0",
+    "@honkit/html": "^8.2.0",
     "github-slugger": "^2.0.0"
   }
 }
