@@ -16,3 +16,8 @@ updates:
       day: "friday"
     cooldown:
       default-days: 1
+    groups:
+      honkit:
+        patterns:
+          - "honkit"
+          - "@honkit/*"
